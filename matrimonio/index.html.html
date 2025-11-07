@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aldo & Mariarosaria - 29 Maggio 2026</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            background-color: #f5f7f5;
+            color: #3b6f3b; /* verde più chiaro */
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #4ca34c; /* verde più chiaro */
+            color: #fff;
+            text-align: center;
+            padding: 50px 20px;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 3em;
+        }
+        header .subheader {
+            font-size: 1.5em;
+            margin-top: 10px;
+        }
+        #countdown {
+            font-size: 2em;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        section {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #3b6f3b; /* verde più chiaro */
+            border-bottom: 2px solid #4ca34c;
+            padding-bottom: 5px;
+        }
+        a {
+            color: #4ca34c;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        form label {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+        form input, form textarea, form select {
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        form button {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #4ca34c;
+            color: white;
+            font-size: 1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        form button:hover {
+            background-color: #3b6f3b;
+        }
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #3b6f3b;
+        }
+        .intro {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            font-size: 1.5em; /* dimensione leggermente più piccola generale */
+            font-style: italic; /* corsivo */
+            font-weight: bold; /* grassetto */
+            line-height: 1.6em;
+            text-align: center; /* centrato */
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.2); /* ombreggiatura elegante */
+            color: #3b6f3b;
+        }
+        .highlight-title {
+            font-size: 1.8em; /* leggermente più grande per il titolo */
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Aldo & Mariarosaria</h1>
+        <div class="subheader">💍 29 maggio 2026 - Villa Carafa - Andria - ore 18:00</div>
+        <div id="countdown">Caricamento countdown...</div>
+    </header>
+
+    <div class="intro">
+        <p>
+            <span class="highlight-title">Il nostro giorno speciale</span><br>
+            Siamo felici di invitarvi a condividere con noi la gioia del nostro matrimonio
+        </p>
+    </div>
+
+    <section>
+        <h2>📍 Location</h2>
+        <p>Rito civile e festeggiamenti presso <strong>Villa Carafa, Andria</strong></p>
+        <p><a href="https://www.google.com/maps/search/?api=1&query=contrada+monte+carafa,+KM+2000,+76123,+Andria+BT" target="_blank">Visualizza su Google Maps</a></p>
+    </section>
+
+    <section>
+        <h2>🚌 Informazioni viaggio</h2>
+        <p>
+            <strong>Da Larino:</strong> è previsto un bus organizzato per raggiungere Villa Carafa. Per riservare il posto, segnalo nel modulo conferme.<br>
+            <strong>Da Catanzaro:</strong> abbiamo previsto delle strutture hotel/B&B per il pernottamento. Riceverai i dettagli dopo la conferma della presenza.
+        </p>
+    </section>
+
+    <section>
+        <h2>🎁 Regalo</h2>
+        <p>Il vostro affetto è già un dono prezioso per noi.<br>
+        Chi desidera lasciare un piccolo segno per i nostri sogni futuri, può farlo con un contributo simbolico al seguente IBAN:</p>
+        <p><strong>LT683250004702564471</strong></p>
+    </section>
+
+    <section>
+        <h2>✅ Modulo conferme</h2>
+        <form action=mariarosariacorbo@outlook.it; aldomargix@hotmail.it "method="post" enctype="text/plain">
+            <label for="nome">Nome e Cognome:</label>
+            <input type="text" id="nome" name="nome" required>
+
+            <label for="partecipanti">Numero di partecipanti:</label>
+            <input type="number" id="partecipanti" name="partecipanti" min="1" required>
+
+            <label for="diete">Richieste particolari o diete:</label>
+            <textarea id="diete" name="diete" rows="3"></textarea>
+
+            <label for="trasporto">Necessità di bus/navetta:</label>
+            <select id="trasporto" name="trasporto">
+                <option value="no">No</option>
+                <option value="si">Sì</option>
+            </select>
+
+            <button type="submit">Invia</button>
+        </form>
+    </section>
+
+    <footer>
+        Con affetto, <br> <strong>Aldo & Mariarosaria</strong> 💚
+    </footer>
+
+    <script>
+        // Countdown
+        const countdownElement = document.getElementById('countdown');
+        const weddingDate = new Date("May 29, 2026 18:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            if (distance < 0) {
+                countdownElement.innerHTML = "Il grande giorno è arrivato!";
+                clearInterval(interval);
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            countdownElement.innerHTML = `${days} giorni ${hours}h ${minutes}m ${seconds}s`;
+        }
+
+        const interval = setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
+
